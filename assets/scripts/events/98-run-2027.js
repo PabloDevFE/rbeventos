@@ -29,7 +29,7 @@ if (mapElement && window.L) {
   const leaflet = window.L;
   const starts = {
     long: { point: [-19.9568, -43.91143], label: 'Parque das Mangabeiras · referência na Rua Professor Lourenço Menicucci Sobrinho' },
-    short: { point: [-19.9194359, -43.9126421], label: 'Referência na Rua Niquelina' }
+    short: { point: [-19.9219968, -43.9169732], label: 'Referência aproximada na Av. Churchill' }
   };
   const finish = [-19.916778, -43.934083];
   // WGS84 bounds of the local Web Mercator basemap rendered from OpenStreetMap data.
