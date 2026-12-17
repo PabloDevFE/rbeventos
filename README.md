@@ -35,6 +35,16 @@ Dominio de producao: `https://rbeventosesportivos.com.br/`
 
 ## Como adicionar eventos no index
 
+### Tema temporario de boas festas (2026/2027)
+
+- O tema aparece na home, Quem Somos e Fale Conosco. As paginas individuais dos eventos mantem sua identidade.
+- Para desligar os enfeites, a faixa de boas festas e os detalhes verdes/vermelhos, altere `SEASONAL_THEME_ENABLED` para `false` em `assets/scripts/seasonal.js`.
+- O estilo sazonal fica isolado em `assets/styles/seasonal.css`; as cores globais da marca nao foram alteradas. Ao desligar, o slide de agradecimento volta a usar azul e laranja e deixa de exibir "Boas festas!".
+- O agradecimento por 2026 e o convite para 2027 permanecem no carrossel depois da desativacao. A Jita Run foi retirada apenas desse destaque; seu card e sua pagina continuam disponiveis.
+- Ao disponibilizar uma mudanca de configuracao, incremente `?v=20261207` nas referencias a `seasonal.js` em `index.html`, `pages/quem-somos.html` e `pages/fale-conosco.html` para renovar o cache.
+
+### Cadastro de eventos
+
 A secao de eventos da pagina inicial fica em `index.html`, dentro da `section` com `id="eventos"`.
 
 Para adicionar um novo evento em um mes existente:

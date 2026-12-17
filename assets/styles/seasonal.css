@@ -1,0 +1,42 @@
+/* Tema opcional: ativado exclusivamente por assets/scripts/seasonal.js. */
+.seasonal-holidays .seasonal-greeting {
+  position: relative;
+  padding: 6px 40px;
+  background: #edf5f0;
+  color: #23583e;
+  text-align: center;
+  font-size: 0.75rem;
+  font-weight: 600;
+  border-top: 3px solid #a82c3c;
+}
+
+/* Pequenas bolas no topo; sem animação ou interferência nos controles. */
+.seasonal-holidays .seasonal-greeting::before,
+.seasonal-holidays .seasonal-greeting::after {
+  content: '';
+  position: absolute;
+  top: 7px;
+  width: 10px;
+  height: 13px;
+  border-top: 3px solid #b59b65;
+  border-radius: 3px 3px 50% 50%;
+  background: #a82c3c;
+  pointer-events: none;
+}
+
+.seasonal-holidays .seasonal-greeting::before { left: 18px; }
+.seasonal-holidays .seasonal-greeting::after { right: 18px; background: #23583e; }
+.seasonal-holidays .main-header { border-bottom-color: #23583e; }
+.seasonal-holidays .slide-thanks .slide-badge { background: #51202a; }
+.seasonal-holidays .slide-thanks .slide-link-btn { background: #ffda8b; color: #42131d; }
+.seasonal-holidays .slide-thanks .slide-link-btn:hover { background: #ffe8b8; }
+.seasonal-holidays .slide-thanks .seasonal-wish { display: inline; }
+.seasonal-holidays .slide-thanks::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 0;
+  height: 4px;
+  background: linear-gradient(to right, #e3b75f, #fff0bd, #d38946);
+  z-index: 3;
+  pointer-events: none;
+}
