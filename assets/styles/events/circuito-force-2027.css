@@ -1,19 +1,327 @@
-.force-season .hero h1 { line-height: 1.04; }
-.force-season .hero-copy .season-disciplines { color: var(--lime); font-size: clamp(1.15rem, 3vw, 1.65rem); font-weight: 700; }
-.force-season .nav-menu a, .force-season .button, .force-season .status-pill, .force-season .hero-meta, .force-season .eyebrow, .force-season .recap small { font-size: .875rem; }
-.force-season .recap p, .force-season .event-footer p { font-size: 1rem; }
-.force-season .memory h2, .force-season .closing h2 { font-size: clamp(2.25rem, 4.5vw, 4.5rem); line-height: 1.1; overflow-wrap: break-word; }
-.force-symbol { width: 82px; height: 82px; object-fit: contain; margin-bottom: 28px; }
-.season-calendar { background: var(--navy-deep); color: white; }
-.season-calendar .eyebrow { color: var(--lime); }
-.season-calendar h2 { font-family: var(--display); font-size: clamp(2rem, 4vw, 3.8rem); line-height: 1.15; margin-top: 20px; }
-.season-calendar > .container > p { max-width: 700px; margin-top: 24px; color: #c8d7e5; }
-.season-stages { list-style: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; margin-top: 44px; }
-.season-stages li { padding: 28px 22px; border: 1px solid #34506f; background: #092342; }
-.season-stages span { display: block; font-weight: 700; font-size: 1rem; color: var(--lime); }
-.season-stages time, .season-stages strong { display: block; margin: 22px 0; font-family: var(--display); font-size: clamp(1.2rem, 2.2vw, 1.8rem); font-weight: 800; }
-.season-stages p { color: #c8d7e5; }
-.season-stages .stage-featured { border-color: var(--lime); }
-@media (max-width: 980px) { .season-stages { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (max-width: 760px) { .force-season .mobile-toggle { margin-left: auto; } }
-@media (max-width: 480px) { .season-stages { grid-template-columns: 1fr; } }
+.force-season {
+  --navy: #091016;
+  --navy-deep: #091016;
+  --ink: #091016;
+  --lime: #c0ff26;
+  --green: #3a5100;
+  --ice: #f3f4f2;
+  --muted: #4e575e;
+  --line: rgba(9, 16, 22, 0.2);
+}
+
+.force-season .event-nav {
+  background: rgba(9, 16, 22, 0.97);
+}
+
+.force-season .nav-menu a,
+.force-season .button,
+.force-season .eyebrow,
+.force-season .recap small {
+  font-size: 0.875rem;
+}
+
+.force-season :focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 4px;
+}
+
+.force-season .hero {
+  min-height: 0;
+  background: var(--navy-deep);
+}
+
+.force-season .hero-inner {
+  width: min(100% - 48px, 1080px);
+  display: block;
+  padding-block: 24px 36px;
+}
+
+.force-season .hero-title {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  margin: -1px;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.hero-artwork {
+  display: block;
+}
+
+.hero-artwork img {
+  width: 100%;
+  height: auto;
+}
+
+.force-season .hero-copy {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px 40px;
+  max-width: none;
+  padding-block: 24px 0;
+}
+
+.hero-date {
+  color: var(--lime);
+  font-family: var(--display);
+  font-size: clamp(1.5rem, 3vw, 2.1rem);
+  font-weight: 900;
+  font-style: italic;
+  letter-spacing: -0.04em;
+  line-height: 1.2;
+  text-transform: uppercase;
+}
+
+.hero-date + p {
+  max-width: 55ch;
+  margin-top: 8px;
+  color: #d4d9dc;
+}
+
+.force-season .hero-actions {
+  flex-shrink: 0;
+  margin: 0;
+}
+
+.force-season .button-primary:hover {
+  background: #dcff89;
+}
+
+.force-season .recap {
+  color: var(--ink);
+  background: var(--lime);
+}
+
+.force-season .recap article {
+  border-color: var(--line);
+  padding-inline: clamp(18px, 3vw, 48px);
+}
+
+.force-season .recap article:last-child {
+  border-right: 0;
+  border-bottom: 0;
+}
+
+.force-season .recap small,
+.force-season .recap p {
+  color: var(--ink);
+}
+
+.force-season .recap strong {
+  font-style: italic;
+  font-weight: 900;
+  letter-spacing: -0.04em;
+  line-height: 1.1;
+}
+
+.force-season .recap p,
+.force-season .event-footer p {
+  font-size: 1rem;
+}
+
+.force-season .memory {
+  background: var(--ice);
+}
+
+.force-season .memory h2,
+.force-season .closing h2,
+.season-calendar h2 {
+  font-family: var(--display);
+  font-size: clamp(2.2rem, 4.8vw, 4.6rem);
+  font-weight: 900;
+  font-style: italic;
+  letter-spacing: -0.05em;
+  line-height: 1.05;
+  overflow-wrap: break-word;
+}
+
+.force-season .memory h2 em {
+  color: var(--ink);
+  font-style: inherit;
+  background: var(--lime);
+}
+
+.force-symbol {
+  width: 82px;
+  height: auto;
+  margin-bottom: 28px;
+}
+
+.force-season .memory-photo::before {
+  border-color: var(--lime);
+}
+
+.force-season .memory-photo img {
+  filter: grayscale(100%);
+}
+
+.force-season .memory-photo figcaption {
+  background: rgba(9, 16, 22, 0.88);
+}
+
+.season-calendar {
+  background: var(--navy-deep);
+  color: var(--white);
+}
+
+.season-calendar .eyebrow {
+  color: var(--lime);
+}
+
+.season-calendar h2 {
+  margin-top: 20px;
+}
+
+.season-calendar > .container > p {
+  max-width: 700px;
+  margin-top: 24px;
+  color: #d4d9dc;
+}
+
+.season-stages {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 44px;
+}
+
+.season-stages li {
+  padding: 28px 22px;
+  border-top: 4px solid #536069;
+  background: #182128;
+}
+
+.season-stages span {
+  display: block;
+  font-weight: 700;
+  font-size: 1rem;
+  color: var(--lime);
+}
+
+.season-stages time,
+.season-stages strong {
+  display: block;
+  margin: 22px 0;
+  font-family: var(--display);
+  font-size: clamp(1.2rem, 2vw, 1.65rem);
+  font-weight: 900;
+  font-style: italic;
+  line-height: 1.15;
+}
+
+.season-stages p {
+  color: #d4d9dc;
+}
+
+.season-stages .stage-featured {
+  border-color: var(--lime);
+  background: var(--lime);
+  color: var(--ink);
+}
+
+.season-stages .stage-featured span,
+.season-stages .stage-featured p {
+  color: var(--ink);
+}
+
+.force-season .closing {
+  min-height: 600px;
+  background: var(--navy-deep);
+}
+
+.force-season .closing::before {
+  content: "";
+  position: absolute;
+  z-index: -2;
+  inset: 0;
+  background: url("../../images/events/circuito-force/pos-evento/saida-agua-atleta.jpg") center / cover no-repeat;
+  filter: grayscale(100%);
+}
+
+.force-season .closing-overlay {
+  background: linear-gradient(90deg, rgba(9, 16, 22, 0.98), rgba(9, 16, 22, 0.85) 48%, rgba(9, 16, 22, 0.35));
+}
+
+.force-season .closing h2 em {
+  color: var(--lime);
+  font-style: inherit;
+}
+
+.force-season .closing p,
+.force-season .event-footer p {
+  color: #d4d9dc;
+}
+
+@media (max-width: 980px) {
+  .force-season .hero-copy {
+    flex-wrap: wrap;
+  }
+
+  .season-stages {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 760px) {
+  .force-season .hero-inner {
+    width: min(100% - 36px, 1080px);
+    padding-block: 18px 32px;
+  }
+
+  .force-season .mobile-toggle {
+    margin-left: auto;
+  }
+
+  .force-season .closing::before {
+    background-position: 65% center;
+  }
+}
+
+@media (max-width: 520px) {
+  .force-season .hero-copy {
+    padding-top: 20px;
+  }
+
+  .force-season .recap-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .force-season .recap article {
+    min-height: 140px;
+    padding: 18px 15px;
+    border-right: 1px solid var(--line);
+  }
+
+  .force-season .recap article:nth-child(even) {
+    border-right: 0;
+  }
+
+  .force-season .recap article:nth-child(n + 3) {
+    border-bottom: 0;
+  }
+
+  .force-season .recap small {
+    font-size: 0.7rem;
+    letter-spacing: 0.08em;
+  }
+
+  .force-season .recap strong {
+    font-size: 1.12rem;
+  }
+
+  .force-season .recap p {
+    font-size: 0.875rem;
+  }
+
+  .season-stages {
+    grid-template-columns: 1fr;
+  }
+
+  .force-season .closing-overlay {
+    background: rgba(9, 16, 22, 0.79);
+  }
+}
