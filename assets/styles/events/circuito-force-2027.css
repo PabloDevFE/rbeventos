@@ -127,6 +127,7 @@
 }
 
 .force-season .memory h2,
+.athlete-guide h2,
 .force-season .closing h2,
 .season-calendar h2 {
   font-family: var(--display);
@@ -160,6 +161,69 @@
 
 .force-season .memory-photo figcaption {
   background: rgba(9, 16, 22, 0.88);
+}
+
+.race-table {
+  width: 100%;
+  margin-top: 28px;
+  border-collapse: collapse;
+  text-align: left;
+  font-variant-numeric: tabular-nums;
+  font-size: clamp(0.875rem, 2vw, 1rem);
+}
+
+.race-table caption,
+.guide-grid h3,
+.race-sponsors h3 {
+  font: italic 900 1.25rem/1.2 var(--display);
+  text-align: left;
+  text-transform: uppercase;
+  margin-bottom: 12px;
+}
+
+.race-table th,
+.race-table td {
+  padding: 9px 4px;
+  border-bottom: 1px solid var(--line);
+}
+
+.race-table thead {
+  background: var(--lime);
+}
+
+.race-table td:first-child {
+  font-weight: 700;
+}
+
+.athlete-guide {
+  padding-block: clamp(48px, 6vw, 88px);
+  background: var(--white);
+}
+
+.athlete-guide h2 {
+  text-transform: uppercase;
+}
+
+.guide-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 25rem), 1fr));
+  gap: 32px 56px;
+  margin-top: 36px;
+}
+
+.guide-grid article {
+  border-top: 4px solid var(--lime);
+  padding-top: 20px;
+}
+
+.guide-grid p + p {
+  margin-top: 10px;
+}
+
+.race-sponsors {
+  margin-top: 32px;
+  padding-top: 24px;
+  border-top: 1px solid var(--line);
 }
 
 .season-calendar {
@@ -228,6 +292,35 @@
   color: var(--ink);
 }
 
+.force-partner {
+  padding-block: clamp(36px, 6vw, 72px);
+  border-top: 4px solid var(--lime);
+  background: var(--white);
+}
+
+.force-partner-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px 48px;
+}
+
+.force-partner h2 {
+  font-family: var(--display);
+  font-size: clamp(1.5rem, 3.5vw, 2.75rem);
+  font-weight: 900;
+  font-style: italic;
+  letter-spacing: -0.04em;
+  line-height: 1.1;
+  text-transform: uppercase;
+}
+
+.force-partner img {
+  width: clamp(155px, 24vw, 240px);
+  height: auto;
+}
+
 .force-season .closing {
   min-height: 600px;
   background: var(--navy-deep);
@@ -257,6 +350,14 @@
 }
 
 @media (max-width: 980px) {
+  .force-season .nav-menu {
+    gap: 14px;
+  }
+
+  .force-season .nav-menu a {
+    letter-spacing: 0.04em;
+  }
+
   .force-season .hero-copy {
     flex-wrap: wrap;
   }
