@@ -173,8 +173,7 @@
 }
 
 .race-table caption,
-.guide-grid h3,
-.race-sponsors h3 {
+.guide-grid h3 {
   font: italic 900 1.25rem/1.2 var(--display);
   text-align: left;
   text-transform: uppercase;
@@ -218,12 +217,6 @@
 
 .guide-grid p + p {
   margin-top: 10px;
-}
-
-.race-sponsors {
-  margin-top: 32px;
-  padding-top: 24px;
-  border-top: 1px solid var(--line);
 }
 
 .season-calendar {
