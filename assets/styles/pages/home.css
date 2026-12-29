@@ -305,6 +305,12 @@
   touch-action: pan-y;
 }
 
+.carousel-slide.slide-force {
+  --slide-accent: #c0ff26;
+  --slide-accent-hover: #dcff89;
+  background: #091016;
+}
+
 .carousel-slide.slide-98-run {
   --slide-accent: #d7df00;
   --slide-accent-hover: #f0f650;
